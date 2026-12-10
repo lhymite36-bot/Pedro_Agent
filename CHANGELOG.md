@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.9.5 - Python knowledge: Ped Bot can code like the assistant
+
+- New: a Python knowledge pack saved on the PC (python_guides/, 34 topic files, about 130 KB, works offline, free). Core language, standard library, pip/venv on Windows, debugging playbook (error -> cause -> fix), pytest, performance, pandas / numpy / matplotlib / Excel / SQL from Python, requests and scheduling, PC automation, tkinter and Flask, PyInstaller, class exercises, best practices, Pedro's preferences (short natural class answers, subqueries not JOINs, free tools only), plus four worked end-to-end examples that were run and checked (CSV script with tests, pandas analysis with chart and Excel, Tkinter expense tracker, Flask notes app).
+- New: the working method for code (coding_method): understand and read first, short plan, complete runnable files (no placeholders), run it, read the traceback, fix, rerun, test edge cases, check UIs with a screenshot, small focused changes, short report with file paths. It is part of the system prompt, the code engineer, the self-heal rewriter and the App Builder prompts.
+- New: when a message is about Python or code, the 1 to 4 most relevant sections (about 1-4 KB, keyword scoring, no model call) are added to the bot's prompt, on Gemini, the Groq backup and the fast chat path. Other messages get nothing, so free-model context is not wasted. Bots can also call python_guide, python_knowledge_search and python_run_check.
+- New: python_run_check runs a script (or pytest, or only a compile check) and returns the exit code, output, the traceback line with the code around it, and the known fix from the playbook, so the write -> run -> fix loop closes inside every coding bot (single bots, bot groups, the team coder, code_engineer).
+- New: "Python Coder" bot template. Notes you add as .md files in the python_knowledge folder of the Ped Bot storage are searched too.
+- Tests: tests/test_python_knowledge.py (36). No new failures in the existing suite (the same 59 Windows-only failures on Linux).
+
 ## 1.9.4-test - No more sign-out on a slow connection
 
 - Fix: on a slow or flaky connection the app sent you back to the sign-in page. Root cause: the PC checked your sign-in with Supabase on every request (12 s limit, no retry). Any timeout, offline moment or Supabase 5xx was answered as "Please sign in" (401). The window then deleted the saved session and showed the sign-in screen.

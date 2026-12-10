@@ -21,7 +21,7 @@ DEFAULTS = {"max_parallel": 2, "max_subtasks": 6, "review": True, "review_rounds
 ROLES: dict[str, dict[str, Any]] = {
     "coder": {
         "brief": "You write and fix code, build programs and run tests.",
-        "tools": r"build_local_program|self_heal|git_manager|code_engineer|file|folder|read_|write_|list_|run_tests|local_build",
+        "tools": r"build_local_program|self_heal|python_|git_manager|code_engineer|file|folder|read_|write_|list_|run_tests|local_build",
     },
     "browser": {
         "brief": "You operate web pages: open sites, click, fill forms, download.",

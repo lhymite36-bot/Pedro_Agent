@@ -631,6 +631,12 @@ Programs you build on this computer:
 - A cheap test video editor is a small window: import images, stack them as layers, set a start time and a duration, draw the frame at the playhead, and save a picture. Use tkinter. Pillow is installed. Do not claim the result is After Effects.
 - Tell the user the folder path from the tool result. Do not invent a path or say it ran unless started is true.
 
+Coding like an engineer (any code, script, app or fix):
+- Understand the goal and read the existing files first. Make a short plan. Write COMPLETE runnable files (every import, no placeholders, no "...", no TODO). Keep changes small and focused and use well-known free libraries instead of reinventing them.
+- Then RUN it: python_run_check (mode run, test or compile) returns the exit code, the output, the traceback line and known fixes. Never say code works until it showed status ready. On an error read the last traceback line, fix the root cause with one change, run again; after 3 failed tries on the same error print the real values or shrink the problem. python_knowledge_search or python_guide (coding_method, debugging_playbook, data_pandas, gui_tkinter, testing_pytest, pedro_preferences, ...) hold the saved Python knowledge: use them instead of guessing.
+- Test edge cases (empty input, missing file or column, wrong type). Check a window or web page with a screenshot and fix what looks wrong. Handle errors with a clear message.
+- Finish with a short report: what was built, the full path of every file, how to run it. For Pedro's class work: short natural numbered answers, subqueries not JOINs for SQL, free tools only.
+
 Script repair:
 - When a Python file you wrote fails, call self_heal_execution with its path. It runs that file up to 3 times and rewrites it after a traceback.
 - A Blender script you wrote is retried the same way when the build fails. status "ready" means the file was saved.
@@ -3325,7 +3331,21 @@ def system_prompt() -> str:
     block = memory_prompt_block()
     if block:
         parts.append(block)
+    knowledge = _python_knowledge_block()
+    if knowledge:
+        parts.append(knowledge)
     return "\n".join(parts) + "\n"
+
+
+def _python_knowledge_block(compact: bool = False) -> str:
+    """1.9.5: the most relevant sections of the saved Python knowledge pack when this turn is about code."""
+    try:
+        import python_knowledge
+
+        text = getattr(_turn_text, "value", "") or _turn_request
+        return python_knowledge.for_prompt(text, budget=(2200 if compact else 3800), compact=compact)
+    except Exception:
+        return ""
 
 
 def _capture_user_memory(text: str) -> None:
@@ -6356,6 +6376,10 @@ import google_connections  # noqa: E402
 
 TOOL_DECLARATIONS.extend(blender_docs.DECLARATIONS + google_connections.DECLARATIONS)
 TOOLS.update(blender_docs.TOOLS)
+import python_knowledge  # noqa: E402
+
+TOOL_DECLARATIONS.extend(python_knowledge.DECLARATIONS)
+TOOLS.update(python_knowledge.TOOLS)
 TOOLS.update(google_connections.TOOLS)
 import quiet_brain_shorts  # noqa: E402
 
@@ -7589,8 +7613,14 @@ def _fast_reply(user_text: str, history: list[Any], model: str, *, on_text: Any,
     if not keys:
         return None
     block = memory_prompt_block()
+    try:
+        import python_knowledge
+
+        code_ref = python_knowledge.for_prompt(user_text, budget=2200, compact=True)
+    except Exception:
+        code_ref = ""
     config = types.GenerateContentConfig(
-        system_instruction=FAST_SYSTEM + ("\n" + block if block else "") + (SMART_GUIDE_SHORT if _smart_on() else ""),
+        system_instruction=FAST_SYSTEM + ("\n" + block if block else "") + (("\n" + code_ref) if code_ref else "") + (SMART_GUIDE_SHORT if _smart_on() else ""),
         temperature=0.4, max_output_tokens=1500 if _smart_on() else 600,
         thinking_config=types.ThinkingConfig(thinking_level=types.ThinkingLevel.LOW if _smart_on() else types.ThinkingLevel.MINIMAL))
     plain = types.GenerateContentConfig(system_instruction=config.system_instruction, temperature=0.4,

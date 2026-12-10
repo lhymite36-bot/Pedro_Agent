@@ -117,11 +117,20 @@ def code_engineer(goal: str, project_dir: str, test_command: str = "", max_itera
     feedback, log = "", []
     for round_no in range(1, cap + 1):
         names = _listing(root)
+        try:
+            import python_knowledge
+
+            reference = python_knowledge.for_prompt(goal + "\n" + feedback[-1500:], budget=3000)
+        except Exception:
+            reference = ""
         prompt = (
             "You are a careful software engineer working in a local project. Make the "
             "smallest edits that achieve the goal and make the tests pass. Add or update "
-            "tests when needed. Reply with JSON only: {\"files\": {\"relative/path\": \"full new "
+            "tests when needed. Write COMPLETE files (every import, no placeholders, no '...', no TODO). If a test fails, fix the "
+            "root cause in the code; never weaken or delete a test just to make it pass. Check edge cases (empty input, "
+            "missing file, wrong type) and handle errors with a clear message. Reply with JSON only: {\"files\": {\"relative/path\": \"full new "
             "content\"}, \"delete\": [], \"message\": \"short commit message\"}.\n\n"
+            + (reference + "\n\n" if reference else "") +
             f"GOAL: {goal}\nTEST COMMAND: {' '.join(command)}\nFILES: {names}\n\n"
             f"CURRENT CONTENT:\n{_snapshot(root, names)}\n\n"
             + (f"LAST TEST OUTPUT (round {round_no - 1}):\n{feedback[-6000:]}" if feedback else "")

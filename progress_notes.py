@@ -24,7 +24,7 @@ RESULT_TOOLS = {"ui_click", "ui_set_text", "write_file", "write_text_file", "cre
                 "send_email", "gmail_send", "youtube_upload", "download_file", "browser_download", "run_python",
                 "create_routine", "save_task_routine", "export_file", "follow_demonstration"}
 QUIET_TOOLS = {"ui_read", "ui_find", "read_page_text", "screenshot", "take_screenshot", "list_files", "ask_user",
-               "blender_docs_search", "blender_guide", "verify_screen", "get_time"}
+               "blender_docs_search", "blender_guide", "python_guide", "python_knowledge_search", "verify_screen", "get_time"}
 
 
 def _short(text: str, n: int = 110) -> str:

@@ -168,11 +168,12 @@ Spec: {spec}
 Other files and their roles: {files}
 {context}Requirements: production quality, every feature in the spec works, no placeholder TODOs, no external URLs,
 all ids/classes consistent with the other files, accessible labels, smooth but light CSS. Use the exact relative paths above.
+Write the COMPLETE file: no placeholders, no TODO, no "...". Every id, class and function you reference must exist in the other files. Handle empty, invalid and error states with a clear message.
 Responsive rules (must hold at 390px wide): <meta name="viewport" content="width=device-width, initial-scale=1">; html,body{{max-width:100%;overflow-x:hidden}};
 *{{box-sizing:border-box}}; a bottom tab bar is position:fixed;left:0;right:0;bottom:0 with display:flex and each tab flex:1 1 0;min-width:0,
 so EVERY tab (including Settings) is visible; never give the app container a fixed px width; pad the content bottom by the tab bar height."""
 
-FIX_PROMPT = """The app has problems. Fix them. Return JSON only: {{"files": [{{"path": "...", "content": "FULL new content"}}]}}
+FIX_PROMPT = """The app has problems. Fix the ROOT CAUSE of each one with the smallest change, keep every file complete (no placeholders) and do not remove a feature just to hide an error. Return JSON only: {{"files": [{{"path": "...", "content": "FULL new content"}}]}}
 with only the files you change. Keep the layout responsive: at 390px wide nothing may overflow horizontally and every
 bottom tab must stay visible (fixed full-width flex bar, tabs flex:1 1 0;min-width:0).
 Problems:

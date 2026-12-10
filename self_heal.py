@@ -111,9 +111,20 @@ def gemini_rewrite(source: str, error: str) -> str:
         raise RuntimeError("GEMINI_API_KEY is not set, so the script was not rewritten.")
     from google import genai
 
+    try:
+        import python_knowledge
+
+        hints = python_knowledge.error_hints(error)
+        reference = python_knowledge.for_prompt(error, budget=1800, compact=True) if not hints else ""
+        known = ("KNOWN FIXES:\n- " + "\n- ".join(hints) + "\n\n") if hints else (reference + "\n\n" if reference else "")
+    except Exception:
+        known = ""
     prompt = (
-        "The script failed. Return only the replacement Python source. "
+        "The script failed. Return only the replacement Python source: the COMPLETE file (every import, no placeholders, "
+        "no '...'). Fix the root cause shown on the last traceback line with the smallest change; do not hide the error "
+        "with a bare try/except. "
         "Do not add a shell command, a download, or an explanation.\n\n"
+        f"{known}"
         f"ERROR:\n{agent._scrub(error)[:4000]}\n\n"
         f"SCRIPT:\n{agent._scrub(source)[:20000]}"
     )
