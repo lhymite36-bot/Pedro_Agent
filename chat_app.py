@@ -46,6 +46,8 @@ STATIC_FILES = {
     "batch180.css": "text/css; charset=utf-8",
     "studio182.js": "application/javascript; charset=utf-8",
     "studio182.css": "text/css; charset=utf-8",
+    "projbuilder196.js": "application/javascript; charset=utf-8",
+    "projbuilder196.css": "text/css; charset=utf-8",
     "lab183.js": "application/javascript; charset=utf-8",
     "menu184.js": "application/javascript; charset=utf-8",
     "lab183.css": "text/css; charset=utf-8",
@@ -1702,6 +1704,12 @@ def make_handler(state: AppState) -> type[BaseHTTPRequestHandler]:
                 import lab183
                 import plan191
                 self._json(plan191.gate("lab") or lab_call(lab183, data))
+            elif url.path == "/api/project_builder":   # 1.9.6 Project Builder
+                import project_builder
+                self._json(project_builder.dispatch(data))
+            elif url.path == "/api/learned_skills":   # 1.9.6 Learn from YouTube
+                import learned_skills
+                self._json(learned_skills.dispatch(data))
             elif url.path == "/api/studio":   # 1.8.2 Studio tools
                 import studio182
                 import plan191
@@ -2436,6 +2444,11 @@ def serve(model: str, port: int = 8765) -> tuple[ThreadingHTTPServer, AppState]:
         studio182.start()
     except Exception:
         pass
+    try:   # 1.9.6 Project Builder: carry on with builds that were running when Ped Bot closed
+        import project_builder
+        project_builder.start()
+    except Exception as exc:
+        print(f"[project-builder] resume failed: {exc}", flush=True)
     apply_saved_voice()
     state = AppState(model)
     import bot_mind

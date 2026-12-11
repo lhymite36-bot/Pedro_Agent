@@ -38,3 +38,10 @@ Read coding_method first for any coding task; debugging_playbook when something 
 | example_web_app | worked example: Flask notes app |
 | class_exercises | classic class programs: palindrome, prime, fibonacci, patterns, lists, dicts, classes |
 | pedro_preferences | Pedro's class-work, SQL, tooling and safety preferences |
+| 3d_overview | which 3D tool (Ursina, Panda3D, ModernGL, Blender bpy, three.js); full-quality defaults, performance mode, screenshot check |
+| 3d_ursina | Ursina 3D games: FirstPersonController, entities, models, textures, shadows, bloom, collisions, UI |
+| 3d_panda3d | Panda3D + simplepbr: PBR, shadows, glTF, offscreen screenshots |
+| 3d_opengl_moderngl | pygame + ModernGL/PyOpenGL: shaders, PBR, shadow maps, HDR bloom, headless rendering |
+| 3d_blender_bpy | Blender bpy scripting through run_blender_task (Blender 5.x): models, materials, lights, EEVEE, export |
+| 3d_threejs_web | three.js web 3D: PBR, shadows, GTAO, bloom, GLTF, screenshot check |
+| example_3d_ursina_game / example_3d_panda3d_pbr / example_3d_moderngl_pbr / example_3d_threejs / example_3d_blender_scene | tested 3D worked examples |

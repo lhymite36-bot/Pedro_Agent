@@ -389,7 +389,7 @@ def _run_one(speaker: str, prompt: str, history: list[Any], model: str, kw: dict
     return bots.run_bot(bot, prompt, [], model=model, extra_tools=GROUP_TOOLS, **kw)
 
 
-GROUP_TOOLS = {"build_local_program", "python_run_check", "python_guide", "python_knowledge_search", "search_local_files", "start_task", "create_task_plan", "complete_plan_step", "revise_task_plan", "verify_screen",
+GROUP_TOOLS = {"build_local_program", "make_stickman_animation", "stickman_status", "learn_skill_from_youtube", "learned_skill_status", "learned_skills_list", "learned_skill_read", "project_create", "project_build", "project_status", "project_stop", "project_resume", "project_undo", "python_run_check", "python_guide", "python_knowledge_search", "search_local_files", "start_task", "create_task_plan", "complete_plan_step", "revise_task_plan", "verify_screen",
                "capture_screenshot_file", "make_document", "launch_any_app", "take_screenshot", "write_text_file",
                "open_website", "list_task_routines", "get_task_routine"}
 

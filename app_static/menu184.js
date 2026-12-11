@@ -9,6 +9,8 @@
     ['m184-translate', 'Live translate', () => window.pb180 && window.pb180.openTranslate()],
     ['m184-tutor', 'Screen tutor', () => window.pb180 && window.pb180.openTutor()],
     ['m184-studio', 'Studio', () => window.pbStudio && window.pbStudio.open()],
+    ['m184-projects', 'Project Builder', () => window.pbProjects && window.pbProjects.open()],
+    ['m184-skills', 'Learned skills', () => window.pbSkills && window.pbSkills.open()],
     ['m184-lab', 'Lab', () => window.pbLab && window.pbLab.open()],
   ];
   const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5 5.5.8-4 3.9 1 5.5-5-2.7-5 2.7 1-5.5-4-3.9 5.5-.8z"/></svg>';

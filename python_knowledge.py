@@ -48,7 +48,7 @@ with would you your please want need make get use using should about also like a
 can't dont don't isnt isn't thing things stuff one two new old then than too very more most much many""".split())
 
 STRONG = re.compile(
-    r"\b(python|pandas|numpy|matplotlib|seaborn|openpyxl|pytest|pip|venv|virtualenv|pyinstaller|tkinter|flask|fastapi|"
+    r"\b(python|ursina|panda3d|simplepbr|pygame|pyopengl|opengl|moderngl|glsl|bpy|three\.?js|webgl|pandas|numpy|matplotlib|seaborn|openpyxl|pytest|pip|venv|virtualenv|pyinstaller|tkinter|flask|fastapi|"
     r"sqlite3?|jupyter|dataframe|traceback|pyautogui|playwright|beautifulsoup|bs4|scipy|sklearn|scikit-learn|"
     r"pypi|virtual environments?|requirements\.txt|asyncio|pylint|ruff|dataclass|docstring|decorators?|generators?|comprehensions?|lambda|"
     r"pep ?8|f-strings?|type hints?|iterators?|context managers?|unit tests?|palindrome|fibonacci|factorial|armstrong|fizzbuzz)\b|\.py\b|\b[A-Za-z]+Error\b|"
@@ -56,7 +56,7 @@ STRONG = re.compile(
 WEAK = re.compile(
     r"\b(code|coding|coder|script|scripts|program|programs|function|functions|bug|bugs|debug|debugging|algorithm|csv|json|"
     r"regex|loop|variable|syntax|compile|sql|query|queries|exe|automate|automation|scrape|scraping|excel|spreadsheet|"
-    r"chart|plot|graph|library|module|package|api|database|unit test|refactor|app|tool)\b", re.I)
+    r"chart|plot|graph|library|module|package|api|database|unit test|refactor|app|tool|3d|game|shader|render|mesh)\b", re.I)
 BUILD_VERB = re.compile(r"\b(build|make|write|create|code|fix|debug|develop|implement|generate|automate|script|program|"
                         r"convert|refactor|improve|repair|solve|run|test|app)\b", re.I)
 ERROR_NAME = re.compile(r"\b([A-Z][A-Za-z]+(?:Error|Exception|Warning)|StopIteration|KeyboardInterrupt|SystemExit)\b")

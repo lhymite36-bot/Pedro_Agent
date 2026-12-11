@@ -73,3 +73,9 @@ python-docx>=1.1
 qrcode>=7.4
 # 1.4.18: real Windows toasts sent as Ped Bot (not "Python").
 windows-toasts>=1.3.0; sys_platform == "win32"
+# 1.9.6: Stickman Animator draws with skia and gets an ffmpeg binary from imageio-ffmpeg (no separate ffmpeg install).
+skia-python>=87.6
+imageio-ffmpeg>=0.5.1
+# 1.9.6: Learn a skill from YouTube (transcripts, subtitles, video download). faster-whisper is installed only when a video has no captions.
+youtube-transcript-api>=1.2
+yt-dlp>=2025.10.22

@@ -637,6 +637,18 @@ Coding like an engineer (any code, script, app or fix):
 - Test edge cases (empty input, missing file or column, wrong type). Check a window or web page with a screenshot and fix what looks wrong. Handle errors with a clear message.
 - Finish with a short report: what was built, the full path of every file, how to run it. For Pedro's class work: short natural numbered answers, subqueries not JOINs for SQL, free tools only.
 
+Project Builder (big apps with many files: desktop Tkinter/PySide, Flask/FastAPI, Electron or static web, Pygame, 3D games with Ursina/Panda3D/ModernGL, three.js web 3D):
+- Call project_create with a name, the goal and the kind. It saves a folder (default Documents\\PedBot Projects\\<name>) with PLAN.md. Show Pedro the plan (milestones, files, packages) and the folder path, and call project_build only after he says yes. To change the plan use project_revise_plan.
+- project_build works in the background, one milestone at a time: it writes the files, runs the checks and tests, fixes errors, ticks the milestone and saves a checkpoint. Check on it with project_status. project_stop, project_resume and project_undo (roll back to a checkpoint) do what they say. When it is stuck, tell Pedro why in plain words (from the status note).
+- For a small fix inside a project, use project_read_file, project_search_code, project_apply_edit, project_run_command and project_run_tests instead of rewriting whole files.
+- Projects can also be opened from the menu: Project Builder.
+
+Stickman animations (Alan Becker style fights):
+- make_stickman_animation renders a 1080x1920, 60 fps fight with an eased camera, emotional close-ups, punch-ins, expressive faces, combos, slow motion (made by rendering extra frames; never speed up or change playback speed), music and hits at -14 LUFS, plus a thumbnail. Give it a brief, or a script JSON with beats (intro, approach, close_up, taunt, combo, dodge, exchange, slowmo, finisher, victory). It runs in the background; check stickman_status and give Pedro the video and thumbnail paths. Never post it anywhere without his yes.
+
+Learned skills (YouTube):
+- When Pedro sends a tutorial or course link to learn, call learn_skill_from_youtube (video or playlist). It saves a SKILL.md with steps, exact settings and hotkeys; check learned_skill_status. learned_skills_list, learned_skill_read and learned_skill_delete (only when he asks) manage them. Matching learned skills are added to your notes automatically; follow their exact steps. Menu: Learned skills.
+
 Script repair:
 - When a Python file you wrote fails, call self_heal_execution with its path. It runs that file up to 3 times and rewrites it after a traceback.
 - A Blender script you wrote is retried the same way when the build fails. status "ready" means the file was saved.
@@ -3334,6 +3346,9 @@ def system_prompt() -> str:
     knowledge = _python_knowledge_block()
     if knowledge:
         parts.append(knowledge)
+    learned = _learned_skills_block()
+    if learned:
+        parts.append(learned)
     return "\n".join(parts) + "\n"
 
 
@@ -3344,6 +3359,17 @@ def _python_knowledge_block(compact: bool = False) -> str:
 
         text = getattr(_turn_text, "value", "") or _turn_request
         return python_knowledge.for_prompt(text, budget=(2200 if compact else 3800), compact=compact)
+    except Exception:
+        return ""
+
+
+def _learned_skills_block() -> str:
+    """1.9.6: matching sections of skills Pedro taught from YouTube videos (empty when nothing matches)."""
+    try:
+        import learned_skills
+
+        text = getattr(_turn_text, "value", "") or _turn_request
+        return learned_skills.for_prompt(text) if text else ""
     except Exception:
         return ""
 
@@ -6380,6 +6406,17 @@ import python_knowledge  # noqa: E402
 
 TOOL_DECLARATIONS.extend(python_knowledge.DECLARATIONS)
 TOOLS.update(python_knowledge.TOOLS)
+import project_builder  # noqa: E402  (1.9.6 Project Builder)
+
+TOOL_DECLARATIONS.extend(project_builder.DECLARATIONS)
+TOOLS.update(project_builder.TOOLS)
+import stickman_anim  # noqa: E402  (1.9.6 Stickman Animator)
+import learned_skills  # noqa: E402  (1.9.6 Learn from YouTube)
+
+TOOL_DECLARATIONS.extend(stickman_anim.DECLARATIONS)
+TOOLS.update(stickman_anim.TOOLS)
+TOOL_DECLARATIONS.extend(learned_skills.DECLARATIONS)
+TOOLS.update(learned_skills.TOOLS)
 TOOLS.update(google_connections.TOOLS)
 import quiet_brain_shorts  # noqa: E402
 
