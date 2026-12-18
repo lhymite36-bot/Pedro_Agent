@@ -1,3 +1,12 @@
+## 1.9.7-test - Freebuff MCP bridge
+
+- New: local MCP server (`pedbot_mcp.py`, or `main.py --mcp`, or `Ped Bot MCP.cmd`) so Freebuff Desktop / Buffy (Settings > MCP > This computer) can use this PC through Ped Bot.
+- PC control tools: take_screenshot (PNG + sizes), click, double_click, right_click, move_mouse, drag, scroll, type_text, press_key, hotkey, list_windows, focus_window, open_app, list_directory, read_file, write_file, get_pc_status. Coordinates are physical screen pixels.
+- Ped Bot tools: list_bots, ask_bot, list_groups, send_group_message, read_chat_history, pedbot_memory, pedbot_skills (learned skills, Project Builder, Studio, Lab, Screen Tutor, bot skills), pedbot_routines, send_telegram, run_command (Ped Bot terminal rules).
+- Safety: Pause all (safe mode) and a stop switch file (`mcp_stop.flag`, or Settings > Updates > "Stop Freebuff control") block every action; corner failsafe stays on; passwords/keys/card numbers are never typed; secret files (.env, keys) are refused; nothing is deleted.
+- Settings > Updates shows a "Freebuff on this PC" card with the ready-to-paste config and a Copy button. Setup: FREEBUFF_MCP.md.
+- Tests: tests/test_mcp_bridge.py (16).
+
 # Changelog
 
 ## 1.9.6 - Ped Bot builds apps like the assistant does, plus 3D, stickman fights and Learn from YouTube

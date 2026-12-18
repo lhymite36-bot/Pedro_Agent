@@ -42,6 +42,7 @@ STATIC_FILES = {
     "ui_guard.css": "text/css; charset=utf-8",
     "settings_page.css": "text/css; charset=utf-8",
     "settings_page.js": "application/javascript; charset=utf-8",
+    "freebuff197.js": "application/javascript; charset=utf-8",
     "batch180.js": "application/javascript; charset=utf-8",
     "batch180.css": "text/css; charset=utf-8",
     "studio182.js": "application/javascript; charset=utf-8",
@@ -1422,6 +1423,9 @@ def make_handler(state: AppState) -> type[BaseHTTPRequestHandler]:
             elif url.path == "/api/update":
                 import updater
                 self._json(updater.last() or {"current": updater.VERSION, "update_available": False})
+            elif url.path == "/api/freebuff_mcp":   # 1.9.7 Freebuff MCP bridge setup card
+                import pedbot_mcp
+                self._json(pedbot_mcp.setup_info())
             elif url.path == "/api/connections":
                 import google_connections
                 self._json(google_connections.status())
@@ -1815,6 +1819,9 @@ def make_handler(state: AppState) -> type[BaseHTTPRequestHandler]:
                 else:
                     keys = {"keep_running", "notifications", "start_with_windows"}
                     self._json(background.save_settings(**{k: v for k, v in data.items() if k in keys}))
+            elif url.path == "/api/freebuff_mcp":   # 1.9.7 MCP stop switch: {"stop": true|false}
+                import pedbot_mcp
+                self._json(pedbot_mcp.set_local_stop(bool(data.get("stop"))))
             elif url.path == "/api/pause_all":
                 import safe_mode
                 self._json(safe_mode.pause_all(state, by="phone" if self.remote else "pc"))
