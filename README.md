@@ -87,3 +87,7 @@ Ped Bot is free and open source, and the installer is **not code-signed** yet (s
 
 What the installer does: copies the app to `%LOCALAPPDATA%\PedroAgent` (no admin rights), runs the same plain `setup.bat` in a **visible** window (no PowerShell; if Python is missing it opens python.org for you, it never downloads or runs an .exe itself), installs the Python packages with pip, and creates Start menu/Desktop shortcuts. Nothing runs at Windows startup, and remote/phone access, autopilot and live voice are off until you turn them on.
 
+
+## Licence
+
+MIT, see LICENSE.
